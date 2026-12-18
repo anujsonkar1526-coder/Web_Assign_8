@@ -1,0 +1,30 @@
+services:
+  - type: web
+    runtime: node
+    name: zing-kitchen-api
+    rootDir: backend
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.2
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: zing-kitchen-db
+          property: connectionString
+databases:
+  - name: zing-kitchen-db
+    plan: free
+    ipAllowList: []
