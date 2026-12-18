@@ -1,5 +1,6 @@
 {
   "framework": "vite",
+  "buildCommand": "VITE_API_URL=${VITE_API_URL:-https://zing-kitchen-api.onrender.com} npm run build",
   "rewrites": [
     { "source": "/admin", "destination": "/index.html" },
     { "source": "/login", "destination": "/index.html" }
